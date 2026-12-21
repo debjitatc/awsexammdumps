@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="pdf">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AWS Certified AI Practitioner (AIF-C01) | Study Guide &amp; Mock Exam</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">AIF-C01</span>
+        <div>
+          <h1>AWS Certified AI Practitioner</h1>
+          <p class="brand-sub">Study Guide, Reddit Intel &amp; 65-Question Simulator</p>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <button class="nav-btn active" data-tab="guide">Study Guide (PDF)</button>
+        <button class="nav-btn" data-tab="intel">Reddit Intel</button>
+        <button class="nav-btn" data-tab="drill">Rapid Drill</button>
+        <button class="nav-btn" data-tab="exam">65-Q Mock Exam</button>
+        <button class="nav-btn" data-tab="cheatsheet">Matrices &amp; Cards</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="stat-pill" id="globalStatsPill" title="Rapid Drill progress">0 / 80 studied</div>
+        <button class="icon-btn" id="themeToggleBtn" title="Switch Paper / Dark mode" aria-label="Toggle theme">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 0: FULL PDF STUDY GUIDE -->
+    <section id="tab-guide" class="tab-panel active"></section>
+
+    <!-- TAB 1: REDDIT INTEL -->
+    <section id="tab-intel" class="tab-panel">
+      <div class="pdf-sheet">
+        <div class="sec-banner sec-navy">
+          <span class="sec-badge" style="background:#ea8b16;">R</span>
+          <div class="sec-banner-text">
+            <h3>What Actually Appears on Tomorrow's AIF-C01 Exam</h3>
+            <p id="redditSummaryText"></p>
+          </div>
+        </div>
+        <div class="hero-cta-group" style="margin-bottom:1rem;">
+          <button class="btn btn-primary btn-sm" id="startHotDrillBtn">Drill High-Yield Questions</button>
+          <button class="btn btn-secondary btn-sm" id="startMockFromHeroBtn">Start 90-Min Mock Exam</button>
+        </div>
+
+        <div class="snapshot-grid" id="examSnapshotGrid"></div>
+
+        <h4 class="pdf-h4">Official Domain Weights (65 Questions &bull; 50 Scored + 15 Unscored)</h4>
+        <div class="domain-bars" id="domainOverviewBars"></div>
+
+        <h4 class="pdf-h4">Top Topics &amp; Traps Highlighted on Reddit (Click Any Topic to Drill)</h4>
+        <div class="pillars-grid" id="redditPillarsGrid"></div>
+
+        <div class="callout callout-tip" style="margin-top:0.8rem;">
+          <strong>EXAM-DAY TACTICS FROM RECENT PASSERS</strong>
+          <ul class="tips-list" id="redditTipsList"></ul>
+          <div class="official-callout">
+            <strong>Official Free AWS Resource:</strong> Log into
+            <a href="https://skillbuilder.aws" target="_blank" rel="noopener noreferrer">AWS Skill Builder</a>
+            and search <code>Exam Prep Plan: AWS Certified AI Practitioner (AIF-C01)</code> &rarr; Step 1 includes AWS's free Official Practice Question Set with answer rationales.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: RAPID DRILL -->
+    <section id="tab-drill" class="tab-panel">
+      <div class="toolbar card">
+        <div class="filter-row">
+          <label class="filter-field">
+            <span>Domain</span>
+            <select id="drillDomainFilter">
+              <option value="all">All Domains (80)</option>
+            </select>
+          </label>
+          <label class="filter-field">
+            <span>Focus Topic</span>
+            <select id="drillTopicFilter">
+              <option value="all">All Topics</option>
+              <option value="redditHot">High-Yield Only</option>
+              <option value="multi">Multi-Select (Select TWO)</option>
+              <option value="missed">Missed Questions</option>
+              <option value="bookmarked">Bookmarked</option>
+            </select>
+          </label>
+          <label class="filter-field grow">
+            <span>Keyword Search</span>
+            <input type="search" id="drillSearchInput" placeholder="e.g. Bedrock, ROUGE, Clarify, Nova, RAG, Trainium..." />
+          </label>
+        </div>
+        <div class="toolbar-meta">
+          <span id="drillMatchCount" class="muted">Showing 80 questions</span>
+          <div class="toolbar-btns">
+            <button class="btn btn-ghost btn-sm" id="shuffleDrillBtn">Shuffle Order</button>
+            <button class="btn btn-ghost btn-sm" id="resetDrillBtn">Reset Drill Progress</button>
+            <span class="inline-confirm hidden" id="resetDrillConfirm">
+              Clear drill history?
+              <button class="btn btn-danger btn-xs" id="confirmResetDrillBtn">Yes</button>
+              <button class="btn btn-ghost btn-xs" id="cancelResetDrillBtn">No</button>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div id="drillEmptyState" class="card empty-state hidden">
+        <h3>No questions match these filters</h3>
+        <p class="muted">Clear the search text or choose another filter to continue drilling.</p>
+        <button class="btn btn-primary btn-sm" id="clearFiltersBtn">Reset Filters</button>
+      </div>
+
+      <div id="drillQuestionContainer" class="question-layout">
+        <div class="card question-card">
+          <div class="q-meta-bar">
+            <div class="q-badges">
+              <span class="badge badge-domain" id="drillDomainBadge"></span>
+              <span class="badge badge-hot hidden" id="drillHotBadge">High-Yield</span>
+              <span class="badge badge-multi hidden" id="drillMultiBadge">Select TWO</span>
+            </div>
+            <div class="q-controls-top">
+              <span class="q-counter" id="drillCounter">Question 1 of 80</span>
+              <button class="btn btn-ghost btn-xs" id="drillBookmarkBtn" title="Bookmark question (F)">Bookmark</button>
+            </div>
+          </div>
+
+          <div class="q-tags" id="drillTags"></div>
+          <h2 class="q-prompt" id="drillPrompt"></h2>
+
+          <div class="options-list" id="drillOptions"></div>
+
+          <div class="q-actions">
+            <div class="nav-pair">
+              <button class="btn btn-secondary btn-sm" id="drillPrevBtn">&larr; Prev</button>
+              <button class="btn btn-secondary btn-sm" id="drillNextBtn">Next &rarr;</button>
+            </div>
+            <div class="check-pair">
+              <button class="btn btn-primary btn-sm" id="drillCheckBtn">Check Answer</button>
+            </div>
+          </div>
+
+          <div class="explanation-box hidden" id="drillExplanation">
+            <div class="explanation-header" id="drillResultBanner"></div>
+            <div class="option-reasons" id="drillOptionReasons"></div>
+          </div>
+        </div>
+
+        <aside class="card palette-card">
+          <div class="palette-head">
+            <h3>Drill Navigator</h3>
+            <span class="muted" id="drillAccuracyLabel">0% acc</span>
+          </div>
+          <div class="palette-grid" id="drillPaletteGrid"></div>
+          <div class="palette-legend">
+            <span><i class="dot dot-correct"></i> Correct</span>
+            <span><i class="dot dot-wrong"></i> Missed</span>
+            <span><i class="dot dot-bookmarked"></i> Bookmarked</span>
+          </div>
+          <p class="shortcut-hint">Shortcuts: <code>1-5</code> select, <code>Enter</code> check, <code>N/P</code> next/prev, <code>F</code> bookmark</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 3: 65-QUESTION TIMED MOCK EXAM -->
+    <section id="tab-exam" class="tab-panel">
+      <div id="examIntroView" class="card exam-intro">
+        <span class="eyebrow">Realistic AIF-C01 Simulation</span>
+        <h2>65-Question Timed Mock Exam (90 Minutes)</h2>
+        <p class="muted">
+          Samples 65 weighted questions from our 80-question bank matching the official domain split (D1: 20%, D2: 24%, D3: 28%, D4: 14%, D5: 14%).
+        </p>
+        <div class="exam-rules-grid">
+          <div class="rule-item"><strong>65 Questions</strong><span>13 D1 &bull; 16 D2 &bull; 18 D3 &bull; 9 D4 &bull; 9 D5</span></div>
+          <div class="rule-item"><strong>90:00 Timer</strong><span>Pause anytime; tracks time remaining</span></div>
+          <div class="rule-item"><strong>700 / 1,000</strong><span>Estimated passing benchmark</span></div>
+          <div class="rule-item"><strong>Full Review</strong><span>Every option explained after submission</span></div>
+        </div>
+        <div class="hero-cta-group">
+          <button class="btn btn-primary btn-sm" id="beginExamBtn">Begin New 90-Minute Exam</button>
+          <button class="btn btn-secondary btn-sm hidden" id="resumeExamBtn">Resume Saved Exam</button>
+        </div>
+      </div>
+
+      <div id="examActiveView" class="hidden">
+        <div class="card exam-status-bar">
+          <div class="timer-group">
+            <span class="timer-label">Time Left</span>
+            <strong class="timer-value" id="examTimerDisplay">90:00</strong>
+            <button class="btn btn-ghost btn-xs" id="examPauseBtn">Pause</button>
+          </div>
+          <div class="exam-progress-meta">
+            <span id="examAnsweredCount">0 / 65 answered</span>
+            <span id="examFlaggedCount">0 flagged</span>
+          </div>
+          <div class="exam-submit-wrap">
+            <button class="btn btn-primary btn-sm" id="examSubmitBtn">Submit Exam</button>
+            <span class="inline-confirm hidden" id="examSubmitConfirm">
+              <span id="examUnansweredWarning">Submit now?</span>
+              <button class="btn btn-danger btn-xs" id="confirmExamSubmitBtn">Submit</button>
+              <button class="btn btn-ghost btn-xs" id="cancelExamSubmitBtn">Keep Working</button>
+            </span>
+          </div>
+        </div>
+
+        <div class="question-layout">
+          <div class="card question-card">
+            <div class="q-meta-bar">
+              <div class="q-badges">
+                <span class="badge badge-domain" id="examDomainBadge"></span>
+                <span class="badge badge-multi hidden" id="examMultiBadge">Select TWO</span>
+              </div>
+              <div class="q-controls-top">
+                <span class="q-counter" id="examCounter">Question 1 of 65</span>
+                <button class="btn btn-ghost btn-xs" id="examFlagBtn">Flag for Review</button>
+              </div>
+            </div>
+
+            <h2 class="q-prompt" id="examPrompt"></h2>
+            <div class="options-list" id="examOptions"></div>
+
+            <div class="q-actions">
+              <div class="nav-pair">
+                <button class="btn btn-secondary btn-sm" id="examPrevBtn">&larr; Prev</button>
+                <button class="btn btn-secondary btn-sm" id="examNextBtn">Next &rarr;</button>
+              </div>
+              <button class="btn btn-ghost btn-xs" id="examClearChoiceBtn">Clear Selection</button>
+            </div>
+          </div>
+
+          <aside class="card palette-card">
+            <div class="palette-head">
+              <h3>Exam Palette</h3>
+              <span class="muted">1&ndash;65</span>
+            </div>
+            <div class="palette-grid" id="examPaletteGrid"></div>
+            <div class="palette-legend">
+              <span><i class="dot dot-answered"></i> Answered</span>
+              <span><i class="dot dot-flagged"></i> Flagged</span>
+              <span><i class="dot dot-empty"></i> Unanswered</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <div id="examResultView" class="hidden">
+        <div class="card result-summary-card">
+          <div class="result-score-row">
+            <div>
+              <span class="eyebrow" id="examPassBadge">RESULT</span>
+              <h2 id="examScoreHeadline">Scaled Estimate: -- / 1000</h2>
+              <p class="muted" id="examScoreSub"></p>
+            </div>
+            <div class="hero-cta-group">
+              <button class="btn btn-primary btn-sm" id="retakeExamBtn">Retake New Shuffled Exam</button>
+            </div>
+          </div>
+          <div class="domain-bars" id="examDomainBreakdown"></div>
+        </div>
+
+        <div class="toolbar card">
+          <div class="filter-row">
+            <label class="filter-field">
+              <span>Review Filter</span>
+              <select id="examReviewFilter">
+                <option value="missed">Missed Questions Only</option>
+                <option value="flagged">Flagged Questions</option>
+                <option value="all">All 65 Questions</option>
+              </select>
+            </label>
+          </div>
+          <span class="muted" id="examReviewCount"></span>
+        </div>
+
+        <div id="examReviewList" class="review-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: MATRICES & FLASHCARDS -->
+    <section id="tab-cheatsheet" class="tab-panel">
+      <div class="subtab-bar">
+        <button class="btn btn-primary btn-sm" id="showFlashcardsSubBtn">1,000 High-Yield Flashcards</button>
+        <button class="btn btn-secondary btn-sm" id="showMatricesSubBtn">Service &amp; Metric Matrices</button>
+      </div>
+
+      <div id="flashcardsPanel">
+        <div class="card flashcard-controls">
+          <div class="filter-row" style="width:100%;">
+            <label class="filter-field">
+              <span>Category</span>
+              <select id="flashcardCatFilter">
+                <option value="all">All Categories (1,000)</option>
+              </select>
+            </label>
+            <label class="filter-field grow">
+              <span>Search Flashcards</span>
+              <input type="search" id="flashcardSearchInput" placeholder="Search e.g. Bedrock, Precision, Macie, Nova..." />
+            </label>
+            <label class="filter-field" style="min-width:110px;max-width:130px;">
+              <span>Jump #</span>
+              <input type="number" id="flashcardJumpInput" min="1" max="1000" placeholder="1-1000" />
+            </label>
+          </div>
+          <div class="toolbar-meta" style="width:100%;">
+            <div>
+              <strong id="flashcardProgressText">Card 1 of 1000</strong>
+              <span class="muted" id="flashcardKnownText"> &bull; 0 of 1000 mastered</span>
+            </div>
+            <div class="toolbar-btns">
+              <button class="btn btn-ghost btn-xs" id="shuffleCardsBtn">Shuffle</button>
+              <button class="btn btn-ghost btn-xs" id="reviewOnlyCardsBtn">Filter: Need Review</button>
+              <button class="btn btn-ghost btn-xs" id="resetCardsBtn">Reset Deck</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="flashcard-stage">
+          <div class="flashcard" id="flashcardEl" tabindex="0" role="button" aria-label="Flip flashcard">
+            <div class="flashcard-inner">
+              <div class="flashcard-face flashcard-front">
+                <span class="badge badge-domain" id="flashcardCatBadge" style="margin-bottom:0.45rem;"></span>
+                <span class="eyebrow">Question / Prompt (Click or Space to Flip)</span>
+                <h2 id="flashcardFrontText"></h2>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <span class="eyebrow">Key Answer</span>
+                <p id="flashcardBackText"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flashcard-actions">
+          <button class="btn btn-secondary btn-sm" id="prevCardBtn">&larr; Prev Card</button>
+          <button class="btn btn-danger btn-sm" id="needReviewCardBtn">Need Review</button>
+          <button class="btn btn-success btn-sm" id="masteredCardBtn">Got It &check;</button>
+          <button class="btn btn-secondary btn-sm" id="nextCardBtn">Next Card &rarr;</button>
+        </div>
+      </div>
+
+      <div id="matricesPanel" class="hidden">
+        <div class="card table-card">
+          <h3>1. Customization Decision Matrix (RAG vs. Fine-Tuning vs. Prompting)</h3>
+          <div class="table-wrap"><table class="pdf-table" id="customizationTable"></table></div>
+        </div>
+        <div class="card table-card">
+          <h3>2. Amazon Nova Model Lineup (Bedrock)</h3>
+          <div class="table-wrap"><table class="pdf-table" id="novaTable"></table></div>
+        </div>
+        <div class="card table-card">
+          <h3>3. Metrics Memorization Table (GenAI + Classical ML)</h3>
+          <div class="table-wrap"><table class="pdf-table" id="metricsTable"></table></div>
+        </div>
+        <div class="card table-card">
+          <h3>4. Tricky AWS Service Comparisons</h3>
+          <div class="table-wrap"><table class="pdf-table" id="servicePairsTable"></table></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="intel-data.js"></script>
+  <script src="flashcards-1000.js"></script>
+  <script src="questions-d1-d2.js"></script>
+  <script src="questions-d3-d5.js"></script>
+  <script src="questions-pdf-extra.js"></script>
+  <script src="guide-view.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
