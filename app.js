@@ -3,7 +3,7 @@
 
   const STORAGE_KEY = "aif_c01_prep_state_v1";
   const EXAM_DURATION_SECONDS = 90 * 60;
-  const LETTERS = ["A", "B", "C", "D", "E"];
+  const LETTERS = ["A", "B", "C", "D", "E", "F"];
 
   const ALL_QUESTIONS = [
     ...(window.QUESTIONS_D1_D2 || []),
@@ -37,6 +37,14 @@
       [arr[i], arr[j]] = [arr[j], arr[i]];
     }
     return arr;
+  }
+
+  function toggleOptionChoice(current, optIdx, maxAllowed) {
+    if (maxAllowed <= 1) return [optIdx];
+    const prev = Array.isArray(current) ? current : [];
+    if (prev.includes(optIdx)) return prev.filter((i) => i !== optIdx);
+    if (prev.length < maxAllowed) return [...prev, optIdx];
+    return [...prev.slice(1), optIdx];
   }
 
   function buildWeightedMockOrder() {
@@ -118,6 +126,7 @@
 
   const state = loadState();
   let examTimerHandle = null;
+  let udemyApi = null;
 
   // ---------- Theme & Navigation ----------
   const themeToggleBtn = document.getElementById("themeToggleBtn");
@@ -152,9 +161,12 @@
       return q && arraysEqual(state.drill.answers[id] || [], q.answer);
     }).length;
     const total = ALL_QUESTIONS.length;
+    const udemyStats = udemyApi ? udemyApi.getStats() : null;
     const pill = document.getElementById("globalStatsPill");
-    pill.textContent = `${checkedIds.length} / ${total} studied` +
-      (checkedIds.length ? ` • ${Math.round((correctCount / checkedIds.length) * 100)}%` : "");
+    const drillStr = `${checkedIds.length}/${total} Drill` +
+      (checkedIds.length ? ` (${Math.round((correctCount / checkedIds.length) * 100)}%)` : "");
+    const udemyStr = udemyStats ? ` • ${udemyStats.studied}/${udemyStats.total} Udemy` : "";
+    pill.textContent = `${drillStr}${udemyStr}`;
   }
 
   // ---------- Tab 1: Reddit Intel ----------
@@ -229,6 +241,10 @@
     document.getElementById("startMockFromHeroBtn").addEventListener("click", () => {
       switchTab("exam");
     });
+    const udemyHeroBtn = document.getElementById("startUdemyFromHeroBtn");
+    if (udemyHeroBtn) {
+      udemyHeroBtn.addEventListener("click", () => switchTab("udemy"));
+    }
   }
 
   // ---------- Tab 2: Rapid Drill ----------
@@ -429,16 +445,7 @@
 
   function toggleDrillOption(q, optIdx) {
     if (state.drill.checked[q.id]) return;
-    const prev = state.drill.answers[q.id] || [];
-    if (q.type === "single") {
-      state.drill.answers[q.id] = [optIdx];
-    } else if (prev.includes(optIdx)) {
-      state.drill.answers[q.id] = prev.filter((i) => i !== optIdx);
-    } else if (prev.length < q.answer.length) {
-      state.drill.answers[q.id] = [...prev, optIdx];
-    } else {
-      state.drill.answers[q.id] = [...prev.slice(1), optIdx];
-    }
+    state.drill.answers[q.id] = toggleOptionChoice(state.drill.answers[q.id], optIdx, q.type === "single" ? 1 : q.answer.length);
     saveState();
     renderDrill();
   }
@@ -635,16 +642,7 @@
     optionsEl.querySelectorAll(".option-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const idx = Number(btn.dataset.optIdx);
-        const cur = ex.answers[q.id] || [];
-        if (q.type === "single") {
-          ex.answers[q.id] = [idx];
-        } else if (cur.includes(idx)) {
-          ex.answers[q.id] = cur.filter((x) => x !== idx);
-        } else if (cur.length < q.answer.length) {
-          ex.answers[q.id] = [...cur, idx];
-        } else {
-          ex.answers[q.id] = [...cur.slice(1), idx];
-        }
+        ex.answers[q.id] = toggleOptionChoice(ex.answers[q.id], idx, q.type === "single" ? 1 : q.answer.length);
         saveState();
         renderExam();
       });
@@ -1060,6 +1058,8 @@
       } else if (e.key.toLowerCase() === "f") {
         document.getElementById("drillBookmarkBtn").click();
       }
+    } else if (state.activeTab === "udemy" && udemyApi) {
+      udemyApi.handleKeydown(e);
     } else if (state.activeTab === "cheatsheet" && !flashcardsPanel.classList.contains("hidden")) {
       if (e.key === " ") {
         e.preventDefault();
@@ -1074,6 +1074,20 @@
 
   // ---------- Boot ----------
   if (window.renderPdfStudyGuide) window.renderPdfStudyGuide();
+  if (window.initUdemyModule) {
+    udemyApi = window.initUdemyModule({
+      state,
+      saveState,
+      escapeHtml,
+      arraysEqual,
+      shuffleArray,
+      formatDuration,
+      toggleOptionChoice,
+      updateGlobalStats,
+      EXAM_DURATION_SECONDS,
+      LETTERS
+    });
+  }
   renderIntelTab();
   populateDrillFilters();
   syncDrillFilterInputs();

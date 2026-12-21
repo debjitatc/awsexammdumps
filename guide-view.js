@@ -36,6 +36,7 @@
                 <a class="btn btn-primary btn-sm" href="AWS_AI_Practitioner_Study_Guide%20(1).pdf" target="_blank" rel="noopener noreferrer">Open Original PDF</a>
                 <button class="btn btn-cover-ghost btn-sm" id="guideToDrillBtn">Drill 80 Questions &rarr;</button>
                 <button class="btn btn-cover-ghost btn-sm" id="guideToExamBtn">65-Q Mock Exam</button>
+                <button class="btn btn-cover-ghost btn-sm" id="guideToUdemyBtn">Udemy 6&times;65 Exams</button>
               </div>
             </div>
             <div class="pdf-cover-art" aria-hidden="true">
@@ -51,7 +52,7 @@
           <div class="pdf-cover-stats">
             <div class="pdf-stat-box"><strong>25+</strong><span>diagrams and charts so you can SEE each idea</span></div>
             <div class="pdf-stat-box"><strong>4 types</strong><span>of boxes: Exam tip, Real example, Trap, Remember</span></div>
-            <div class="pdf-stat-box"><strong>80 Qs</strong><span>practice bank + 65-Q timed mock &amp; self-test</span></div>
+            <div class="pdf-stat-box"><strong>470 Qs</strong><span>80 rapid drill + 390 Udemy (6&times;65) + 65-Q mock</span></div>
           </div>
         </section>
 
@@ -837,6 +838,10 @@
     const toExam = document.getElementById("guideToExamBtn");
     if (toExam && window.onGuideNavigate) {
       toExam.addEventListener("click", () => window.onGuideNavigate("exam"));
+    }
+    const toUdemy = document.getElementById("guideToUdemyBtn");
+    if (toUdemy && window.onGuideNavigate) {
+      toUdemy.addEventListener("click", () => window.onGuideNavigate("udemy"));
     }
   };
 })();

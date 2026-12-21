@@ -22,6 +22,7 @@
         <button class="nav-btn" data-tab="intel">Reddit Intel</button>
         <button class="nav-btn" data-tab="drill">Rapid Drill</button>
         <button class="nav-btn" data-tab="exam">65-Q Mock Exam</button>
+        <button class="nav-btn" data-tab="udemy">Udemy (390 Qs)</button>
         <button class="nav-btn" data-tab="cheatsheet">Matrices &amp; Cards</button>
       </nav>
 
@@ -49,6 +50,7 @@
         <div class="hero-cta-group" style="margin-bottom:1rem;">
           <button class="btn btn-primary btn-sm" id="startHotDrillBtn">Drill High-Yield Questions</button>
           <button class="btn btn-secondary btn-sm" id="startMockFromHeroBtn">Start 90-Min Mock Exam</button>
+          <button class="btn btn-secondary btn-sm" id="startUdemyFromHeroBtn">Udemy 6&times;65 Practice</button>
         </div>
 
         <div class="snapshot-grid" id="examSnapshotGrid"></div>
@@ -281,6 +283,260 @@
       </div>
     </section>
 
+    <!-- TAB 4: UDEMY PRACTICE EXAMS (6x65 = 390) -->
+    <section id="tab-udemy" class="tab-panel">
+      <div id="udemyHubView">
+        <div class="pdf-sheet" style="margin-bottom:0.9rem;">
+          <div class="sec-banner sec-navy">
+            <span class="sec-badge" style="background:#a435f0;">U</span>
+            <div class="sec-banner-text">
+              <h3>Udemy AIF-C01 Practice Sets (6 Full Exams &bull; 390 Questions)</h3>
+              <p>Six 65-question Udemy practice exams with option-by-option rationales, AWS docs references, and cross-set repeat detection.</p>
+            </div>
+          </div>
+
+          <div class="snapshot-grid" id="udemySnapshotGrid"></div>
+
+          <h4 class="pdf-h4">Select a Practice Exam (Study Mode or 90-Min Timed Simulation)</h4>
+          <div class="udemy-sets-grid" id="udemySetsGrid"></div>
+        </div>
+
+        <div class="card udemy-modes-card">
+          <div class="udemy-modes-head">
+            <div>
+              <h4 style="margin:0 0 0.2rem;">Cross-Set Study Bank &amp; Classic Runner</h4>
+              <p class="muted" style="margin:0;font-size:0.83rem;">Filter across all 390 Udemy questions by domain, multi-select, repeats, or open the standalone Pearson OnVUE view.</p>
+            </div>
+            <div class="toolbar-btns">
+              <button class="btn btn-ghost btn-xs" id="udemyResetAllBtn">Reset All Udemy Progress</button>
+              <span class="inline-confirm hidden" id="udemyResetAllConfirm">
+                Reset all 6 Udemy sets?
+                <button class="btn btn-danger btn-xs" id="confirmUdemyResetAllBtn">Yes</button>
+                <button class="btn btn-ghost btn-xs" id="cancelUdemyResetAllBtn">No</button>
+              </span>
+            </div>
+          </div>
+          <div class="hero-cta-group" style="margin-top:0.75rem;">
+            <button class="btn btn-primary btn-sm" id="udemyBrowseAllBtn">Browse All 390 Questions</button>
+            <button class="btn btn-secondary btn-sm" id="udemyMultiOnlyBtn">Multi-Select Only</button>
+            <button class="btn btn-secondary btn-sm" id="udemyRepeatedBtn">Repeated Across Sets</button>
+            <button class="btn btn-secondary btn-sm" id="udemyMissedBtn">Missed Questions</button>
+            <button class="btn btn-secondary btn-sm" id="udemyBookmarkedBtn">Bookmarked</button>
+            <a class="btn btn-ghost btn-sm" href="ai%20prac/index.html" target="_blank" rel="noopener noreferrer">Classic OnVUE View &nearr;</a>
+          </div>
+        </div>
+      </div>
+
+      <div id="udemyStudyView" class="hidden">
+        <div class="card udemy-subbar">
+          <div class="udemy-subbar-left">
+            <button class="btn btn-secondary btn-xs" id="udemyBackToHubFromStudyBtn">&larr; All Udemy Sets</button>
+            <strong id="udemyStudyHeaderTitle">Udemy Study Bank</strong>
+          </div>
+          <div class="toolbar-btns">
+            <button class="btn btn-primary btn-xs hidden" id="udemySwitchToTimedBtn">Launch 90-Min Timed Exam</button>
+          </div>
+        </div>
+
+        <div class="toolbar card">
+          <div class="filter-row">
+            <label class="filter-field">
+              <span>Practice Set</span>
+              <select id="udemySetFilter">
+                <option value="all">All Practice Sets (390)</option>
+              </select>
+            </label>
+            <label class="filter-field">
+              <span>Domain</span>
+              <select id="udemyDomainFilter">
+                <option value="all">All Domains</option>
+              </select>
+            </label>
+            <label class="filter-field">
+              <span>Focus</span>
+              <select id="udemyFocusFilter">
+                <option value="all">All Questions</option>
+                <option value="multi">Multi-Select (Select 2/3)</option>
+                <option value="repeated">Repeated Across Sets</option>
+                <option value="unanswered">Unanswered</option>
+                <option value="missed">Missed Questions</option>
+                <option value="bookmarked">Bookmarked</option>
+              </select>
+            </label>
+            <label class="filter-field grow">
+              <span>Keyword Search</span>
+              <input type="search" id="udemySearchInput" placeholder="Search Bedrock, SageMaker, Guardrails, Clarify..." />
+            </label>
+          </div>
+          <div class="toolbar-meta">
+            <span id="udemyMatchCount" class="muted">Showing 390 questions</span>
+            <div class="toolbar-btns">
+              <button class="btn btn-ghost btn-sm" id="udemyShuffleBtn">Shuffle Order</button>
+              <button class="btn btn-ghost btn-sm" id="udemyResetStudyBtn">Reset Study Progress</button>
+              <span class="inline-confirm hidden" id="udemyResetStudyConfirm">
+                Clear study answers?
+                <button class="btn btn-danger btn-xs" id="confirmUdemyResetStudyBtn">Yes</button>
+                <button class="btn btn-ghost btn-xs" id="cancelUdemyResetStudyBtn">No</button>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div id="udemyEmptyState" class="card empty-state hidden">
+          <h3>No Udemy questions match these filters</h3>
+          <p class="muted">Clear the search text or choose another filter to continue practicing.</p>
+          <button class="btn btn-primary btn-sm" id="udemyClearFiltersBtn">Reset Filters</button>
+        </div>
+
+        <div id="udemyQuestionContainer" class="question-layout">
+          <div class="card question-card">
+            <div class="q-meta-bar">
+              <div class="q-badges">
+                <span class="badge badge-udemy" id="udemySetBadge"></span>
+                <span class="badge badge-domain" id="udemyDomainBadge"></span>
+                <span class="badge badge-hot hidden" id="udemyRepeatBadge">Repeated</span>
+                <span class="badge badge-multi hidden" id="udemyMultiBadge">Select TWO</span>
+              </div>
+              <div class="q-controls-top">
+                <span class="q-counter" id="udemyCounter">Question 1 of 65</span>
+                <button class="btn btn-ghost btn-xs" id="udemyBookmarkBtn" title="Bookmark question (B)">Bookmark</button>
+              </div>
+            </div>
+
+            <div class="q-prompt udemy-q-prompt" id="udemyPrompt"></div>
+            <div class="options-list" id="udemyOptions"></div>
+
+            <div class="q-actions">
+              <div class="nav-pair">
+                <button class="btn btn-secondary btn-sm" id="udemyPrevBtn">&larr; Prev</button>
+                <button class="btn btn-secondary btn-sm" id="udemyNextBtn">Next &rarr;</button>
+              </div>
+              <div class="check-pair">
+                <button class="btn btn-ghost btn-sm" id="udemyRevealBtn">Reveal Answer</button>
+                <button class="btn btn-primary btn-sm" id="udemyCheckBtn">Check Answer</button>
+              </div>
+            </div>
+
+            <div class="explanation-box hidden" id="udemyExplanation">
+              <div class="explanation-header" id="udemyResultBanner"></div>
+              <div class="udemy-exp-body" id="udemyFormattedReasons"></div>
+            </div>
+          </div>
+
+          <aside class="card palette-card">
+            <div class="palette-head">
+              <h3>Set Navigator</h3>
+              <span class="muted" id="udemyAccuracyLabel">0 studied</span>
+            </div>
+            <div class="palette-grid" id="udemyPaletteGrid"></div>
+            <div class="palette-legend">
+              <span><i class="dot dot-correct"></i> Correct</span>
+              <span><i class="dot dot-wrong"></i> Missed</span>
+              <span><i class="dot dot-bookmarked"></i> Bookmarked</span>
+            </div>
+            <p class="shortcut-hint">Shortcuts: <code>1-6</code> select, <code>Enter</code> check, <code>N/P</code> next/prev, <code>B</code> bookmark</p>
+          </aside>
+        </div>
+      </div>
+
+      <div id="udemyExamActiveView" class="hidden">
+        <div class="card exam-status-bar">
+          <div class="timer-group">
+            <span class="badge badge-udemy" id="udemyExamSetLabel">Practice 1</span>
+            <span class="timer-label">Time Left</span>
+            <strong class="timer-value" id="udemyExamTimerDisplay">90:00</strong>
+            <button class="btn btn-ghost btn-xs" id="udemyExamPauseBtn">Pause</button>
+          </div>
+          <div class="exam-progress-meta">
+            <span id="udemyExamAnsweredCount">0 / 65 answered</span>
+            <span id="udemyExamFlaggedCount">0 flagged</span>
+          </div>
+          <div class="exam-submit-wrap" style="display:flex;gap:0.45rem;align-items:center;flex-wrap:wrap;">
+            <button class="btn btn-secondary btn-xs" id="udemyExamPauseExitBtn">&larr; Save &amp; Hub</button>
+            <button class="btn btn-primary btn-sm" id="udemyExamSubmitBtn">Submit Exam</button>
+            <span class="inline-confirm hidden" id="udemyExamSubmitConfirm">
+              <span id="udemyExamUnansweredWarning">Submit now?</span>
+              <button class="btn btn-danger btn-xs" id="confirmUdemyExamSubmitBtn">Submit</button>
+              <button class="btn btn-ghost btn-xs" id="cancelUdemyExamSubmitBtn">Keep Working</button>
+            </span>
+          </div>
+        </div>
+
+        <div class="question-layout">
+          <div class="card question-card">
+            <div class="q-meta-bar">
+              <div class="q-badges">
+                <span class="badge badge-domain" id="udemyExamDomainBadge"></span>
+                <span class="badge badge-multi hidden" id="udemyExamMultiBadge">Select TWO</span>
+                <span class="badge badge-hot hidden" id="udemyExamRepeatBadge">Repeated</span>
+              </div>
+              <div class="q-controls-top">
+                <span class="q-counter" id="udemyExamCounter">Question 1 of 65</span>
+                <button class="btn btn-ghost btn-xs" id="udemyExamFlagBtn">Flag for Review</button>
+              </div>
+            </div>
+
+            <div class="q-prompt udemy-q-prompt" id="udemyExamPrompt"></div>
+            <div class="options-list" id="udemyExamOptions"></div>
+
+            <div class="q-actions">
+              <div class="nav-pair">
+                <button class="btn btn-secondary btn-sm" id="udemyExamPrevBtn">&larr; Prev</button>
+                <button class="btn btn-secondary btn-sm" id="udemyExamNextBtn">Next &rarr;</button>
+              </div>
+              <button class="btn btn-ghost btn-xs" id="udemyExamClearChoiceBtn">Clear Selection</button>
+            </div>
+          </div>
+
+          <aside class="card palette-card">
+            <div class="palette-head">
+              <h3>Exam Palette</h3>
+              <span class="muted" id="udemyExamPaletteCount">1&ndash;65</span>
+            </div>
+            <div class="palette-grid" id="udemyExamPaletteGrid"></div>
+            <div class="palette-legend">
+              <span><i class="dot dot-answered"></i> Answered</span>
+              <span><i class="dot dot-flagged"></i> Flagged</span>
+              <span><i class="dot dot-empty"></i> Unanswered</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <div id="udemyExamResultView" class="hidden">
+        <div class="card result-summary-card">
+          <div class="result-score-row">
+            <div>
+              <span class="eyebrow" id="udemyExamPassBadge">RESULT</span>
+              <h2 id="udemyExamScoreHeadline">Scaled Estimate: -- / 1000</h2>
+              <p class="muted" id="udemyExamScoreSub"></p>
+            </div>
+            <div class="hero-cta-group">
+              <button class="btn btn-secondary btn-sm" id="udemyExamBackToHubBtn">&larr; All Udemy Sets</button>
+              <button class="btn btn-primary btn-sm" id="udemyExamRetakeBtn">Retake This Set</button>
+            </div>
+          </div>
+          <div class="domain-bars" id="udemyExamDomainBreakdown"></div>
+        </div>
+
+        <div class="toolbar card">
+          <div class="filter-row">
+            <label class="filter-field">
+              <span>Review Filter</span>
+              <select id="udemyExamReviewFilter">
+                <option value="missed">Missed Questions Only</option>
+                <option value="flagged">Flagged Questions</option>
+                <option value="all">All Questions</option>
+              </select>
+            </label>
+          </div>
+          <span class="muted" id="udemyExamReviewCount"></span>
+        </div>
+
+        <div id="udemyExamReviewList" class="review-list"></div>
+      </div>
+    </section>
+
     <!-- TAB 4: MATRICES & FLASHCARDS -->
     <section id="tab-cheatsheet" class="tab-panel">
       <div class="subtab-bar">
@@ -369,7 +625,16 @@
   <script src="questions-d1-d2.js"></script>
   <script src="questions-d3-d5.js"></script>
   <script src="questions-pdf-extra.js"></script>
+  <script src="ai%20prac/questions.js"></script>
+  <script src="ai%20prac/prac1.js"></script>
+  <script src="ai%20prac/prac2.js"></script>
+  <script src="ai%20prac/prac3.js"></script>
+  <script src="ai%20prac/prac4.js"></script>
+  <script src="ai%20prac/prac5.js"></script>
+  <script src="ai%20prac/prac6.js"></script>
+  <script src="ai%20prac/corrections.js"></script>
   <script src="guide-view.js"></script>
+  <script src="udemy-view.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
