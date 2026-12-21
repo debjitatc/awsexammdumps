@@ -9,6 +9,7 @@ Static web app and study materials for **AWS Certified AI Practitioner (AIF-C01)
 - **Rapid Drill (`questions-d1-d2.js`, `questions-d3-d5.js`, `questions-pdf-extra.js`)**: 80 practice questions with domain, topic, keyword filtering, and per-option explanations.
 - **65-Question Mock Exam (`app.js`)**: Timed 90-minute exam simulator weighted across domains with review filters.
 - **1,000 Flashcards & Matrices (`flashcards-1000.js`, `index.html`, `styles.css`)**: Interactive flashcards and comparison tables for Bedrock customization, Amazon Nova models, GenAI/ML metrics, and AWS services.
+- **Additional Practice Tests (`ai prac/`)**: Six full practice sets (`prac1.js`–`prac6.js`), question bank (`questions.txt`), and standalone practice UI (`ai prac/index.html`).
 
 ## Usage
 

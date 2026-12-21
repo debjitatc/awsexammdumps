@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f3b5c">
+<title>Important (Repeated) Questions - AIF-C01</title>
+<link rel="stylesheet" href="style.css">
+<style>body{overflow:auto} #app{height:auto} .badge{display:inline-block;background:#c0392b;color:#fff;border-radius:10px;padding:1px 9px;font-size:12px;margin-right:8px}</style>
+</head>
+<body>
+<div class="topbar"><span class="title">Important (Repeated) Questions</span><span><a href="index.html" style="color:#fff">Back to practice exam</a></span></div>
+<div class="content"><div class="inner" id="out"></div></div>
+<script src="load.js"></script>
+<script>
+(() => {
+  const Q = window.QUESTIONS, L = "ABCDE";
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const rep = Q.filter(q => q.seen > 1).sort((a, b) => b.seen - a.seen);
+  const out = document.getElementById("out");
+  out.innerHTML = `<p class="qn" style="font-size:18px">Questions that appeared in more than one question set</p>
+    <p class="summary">${Q.length} unique questions loaded, <b>${rep.length}</b> repeated. Repeats are detected automatically when a new batch is added (wording similarity of 80% or more). The more often a question repeats, the higher it is listed.</p>
+    <div class="filters"><a class="btn primary" style="text-decoration:none" href="index.html?imp=1">Practice only these questions</a></div>` +
+    (rep.length ? rep.map(q => `<details class="rq" open><summary><span class="badge">seen ${q.seen}x</span>${esc(q.q.replace(/\s+/g, " "))}</summary><div class="body">
+      <p style="color:#555;font-size:13px">Sources: ${q.src.map(esc).join(", ")}</p>
+      ${q.rows ? q.rows.map((r, i) => `<div class="opt ok" style="cursor:default"><span>${esc(r)} &rarr; <b>${esc(q.o[q.a[i]])}</b></span></div>`).join("") : q.o.map((t, i) => `<div class="opt ${q.a.includes(i) ? "ok" : ""}" style="cursor:default"><span class="key">${L[i]}.</span><span>${esc(t)}</span></div>`).join("")}
+      <div class="explain"><b>Correct: ${q.rows ? "see above" : q.a.map(i => L[i]).join(", ")}</b>${esc(q.e)}</div></div></details>`).join("")
+      : `<p>No repeated questions yet. When you add another batch that contains questions already in the bank, they will show up here.</p>`);
+})();
+</script>
+</body>
+</html>
+
